@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --paper: #fafbf6;
+  --ink: #143d31;
+  --green: #20533e;
+  --leaf: #577949;
+  --text: #4a6056;
+  --rule: #d7dfd1;
+  --mist: #eff4e9;
+  --lime: #cdf398;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 550;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(2.4rem, 4.2vw, 4rem);
+}
+h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.035em;
+}
+em {
+  color: var(--leaf);
+  font:
+    italic 400 1.1em/0.96 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.034em;
+}
+p {
+  line-height: 1.65;
+  color: var(--text);
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+:focus-visible {
+  outline: 3px solid #649a39;
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(89%, 1344px);
+  margin-inline: auto;
+}
+.kicker {
+  font-weight: 700;
+  font-size: 0.73rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  color: var(--green);
+  margin-bottom: 1.5rem;
+}
+.kicker::before {
+  content: "";
+  width: 0.44rem;
+  height: 0.44rem;
+  background: #72975b;
+  border-radius: 50%;
+}
+.actions,
+.button,
+.text-link,
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 0.75rem 1.6rem;
+}
+.button,
+.text-link {
+  font-size: 0.94rem;
+  font-weight: 600;
+  min-height: 44px;
+  letter-spacing: -0.02em;
+  gap: 0.5rem;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.button {
+  background: var(--green);
+  color: white;
+  border-radius: 0.55rem;
+  padding: 0 1.4rem;
+  min-height: 3.5rem;
+  justify-content: center;
+  gap: 1.6rem;
+}
+.button:hover {
+  background: #32684c;
+}
+.button svg,
+.text-link svg {
+  width: 1.15rem;
+  height: auto;
+  transition: transform 0.3s;
+}
+.button:hover svg {
+  transform: translate(2px, -2px);
+}
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.text-link:hover svg {
+  transform: translateY(3px);
+}
+.logo {
+  font-size: 2rem;
+  font-weight: 780;
+  letter-spacing: -0.075em;
+  gap: 0.4rem;
+  min-height: 44px;
+}
+.logo svg {
+  width: 1.08em;
+  color: var(--leaf);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
