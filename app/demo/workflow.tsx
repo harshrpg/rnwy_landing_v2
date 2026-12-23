@@ -32,15 +32,15 @@ const practiceSteps = [
   receipt,
   {
     icon: Paperclip,
-    title: "Match payments",
+    title: "Review and match",
     description:
-      "RNWY will suggest matches and flag missing receipts, so your team knows exactly what to ask for.",
+      "Your team will review suggested matches, check payments against receipts and follow up on missing items.",
   },
   {
     icon: FileCheck2,
-    title: "Review the file",
+    title: "Submit to Revenue",
     description:
-      "Your practice will have the final say. Check each amount, then download the finished records as a spreadsheet.",
+      "Once your practice signs off, you’ll be able to submit the VAT3 return to Revenue through ROS.",
   },
 ];
 const ownerSteps = [
@@ -70,7 +70,7 @@ export function Workflow({ business = false }) {
   const selected = entries[picked];
   const invite = business && step === 0;
   const stage = step - Number(business);
-  const titles = ["Bank transactions", "WhatsApp receipts", "Suggested matches", "VAT file review"];
+  const titles = ["Bank transactions", "WhatsApp receipts", "Suggested matches"];
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -139,6 +139,12 @@ export function Workflow({ business = false }) {
               <div className="invite record">
                 <MailCheck size={52} /> <h3>Invitation to connect</h3>
                 <p>Your accountant would like to view your VAT records.</p>
+              </div>
+            ) : stage === 3 ? (
+              <div className="invite record">
+                <FileCheck2 size={52} />
+                <h3>VAT3 return</h3>
+                <p>Ready for your sign-off before submission to Revenue through ROS.</p>
               </div>
             ) : (
               <>

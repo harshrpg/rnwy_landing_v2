@@ -23,6 +23,7 @@ test("the built homepage contains the accountant pitch without JavaScript", asyn
   assert.match(page, /VAT prep in/);
   assert.match(page, /See how it works/);
   assert.match(page, /Coming soon/);
+  assert.match(page, /Review and match[\s\S]*Submit to Revenue/);
   assert.match(page, /Receipt matched/);
   assert.match(page, /1,575/);
   assert.match(page, /Proposed plans/);
