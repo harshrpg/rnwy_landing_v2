@@ -22,10 +22,7 @@ export function Savings() {
             Try your practice’s numbers. We’ve assumed six VAT3 returns per client each year and 45 minutes
             per return with RNWY, including your review.
           </p>
-          <p className="fine">
-            This is an estimate for the planned filing service. We haven’t measured these savings in practice
-            yet.
-          </p>
+          <p className="fine">This is an estimate for the planned filing service.</p>
         </div>
         <div className="calculator">
           <label htmlFor="clients">
