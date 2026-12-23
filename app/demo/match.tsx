@@ -24,7 +24,25 @@ const receipts = [
   { icon: Flower2, name: "Ivy Lane Florist", amount: "37.50", day: "10", time: "09:48" },
 ];
 
-export function Match() {
+function PaymentMatch({ amount }: { amount: string }) {
+  return (
+    <g transform="translate(321 116)" textAnchor="middle" fill="#184734" fontSize="18" fontWeight="650">
+      {[-1, 1].map((side) => (
+        <g key={side} data-pair="" opacity="0">
+          <rect x="-47" y="-19" width="94" height="38" rx="19" fill="#fafff5" stroke="#a2c28e" />
+          <text y="6">{side === 1 ? "−" : ""}€{amount}</text>
+        </g>
+      ))}
+      <g data-matched="">
+        <rect x="-102" y="-21" width="204" height="42" rx="21" fill="#e1f6cc" stroke="#a2c28e" />
+        <path d="M-89 0l5 5 10-11" stroke="currentColor" fill="none" strokeWidth="3" strokeLinecap="round" />
+        <text x="13" y="6" fontSize="16.5">Payment matched</text>
+      </g>
+    </g>
+  );
+}
+
+export function Match({ filing = false }: { filing?: boolean }) {
   const [index, setIndex] = useState(0);
   const { icon: Icon, name, amount, day, time } = receipts[index];
   const box = useRef<HTMLElement>(null);
@@ -74,7 +92,11 @@ export function Match() {
     <figure
       className="scene"
       ref={box}
-      aria-label="Product preview. RNWY pairs receipts sent over WhatsApp with bank payments of the same amount for review."
+      aria-label={
+        filing
+          ? "Product preview. RNWY matches receipts to bank payments before your practice submits the VAT3 return to Revenue."
+          : "Product preview. RNWY pairs receipts sent over WhatsApp with bank payments of the same amount for review."
+      }
     >
       <div aria-hidden="true">
         <svg className="world" viewBox="0 0 660 560">
@@ -106,6 +128,7 @@ export function Match() {
               opacity=".8"
             />
           ))}
+          {filing && <PaymentMatch amount={amount} />}
           <Stack />
         </svg>
         <div className="paper" data-input="">
@@ -135,10 +158,21 @@ export function Match() {
           <span className="badge" data-check="">
             <Check strokeWidth={2.5} />
           </span>
-          <div>
-            <strong>Receipt matched</strong>Ready for review
-          </div>
-          <b data-amount="">€{amount}</b>
+          {filing ? (
+            <>
+              <div>
+                <strong>Submit to Revenue</strong>After your sign-off
+              </div>
+              <b>VAT3</b>
+            </>
+          ) : (
+            <>
+              <div>
+                <strong>Receipt matched</strong>Ready for review
+              </div>
+              <b data-amount="">€{amount}</b>
+            </>
+          )}
         </div>
       </div>
       <figcaption>

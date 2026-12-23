@@ -24,7 +24,8 @@ test("the built homepage contains the accountant pitch without JavaScript", asyn
   assert.match(page, /See how it works/);
   assert.match(page, /Coming soon/);
   assert.match(page, /Review and match[\s\S]*Submit to Revenue/);
-  assert.match(page, /Receipt matched/);
+  assert.match(page, /Payment matched/);
+  assert.match(page, /Submit to Revenue[\s\S]*After your sign-off/);
   assert.match(page, /1,575/);
   assert.match(page, /Proposed plans/);
   assert.match(page, /Enterprise/);
@@ -38,5 +39,7 @@ test("business preview opens with an invite and keeps the owner in control", asy
   assert.match(page, /Your VAT paperwork/);
   assert.match(page, /Invitation to connect/);
   assert.match(page, /Business only/);
+  assert.match(page, /Receipt matched/);
+  assert.doesNotMatch(page, /Submit to Revenue/);
   assert.doesNotMatch(page, /Team note|Suggested owner/);
 });

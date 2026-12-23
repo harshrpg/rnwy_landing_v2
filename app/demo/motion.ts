@@ -36,7 +36,23 @@ export function animateMatch(root: HTMLElement, onLoop: () => void) {
       position: new Vector3(Math.cos(turn) * radius, Math.sin(turn) * radius, 26 * Math.sin(turn * 3)),
     };
   });
+  const pair = root.querySelectorAll("[data-pair]");
+  const matched = root.querySelector("[data-matched]");
   const draw = () => {
+    // Let the two amounts meet behind the stack as the input trails arrive.
+    if (matched) {
+      const flow = state.angle < (880 / 6500) * 2 * Math.PI ? 0 : state.flow;
+      const t = Math.min(1, flow);
+      const merge = Math.max(0, (t - 0.6) / 0.4);
+      const reveal = Math.min(1, Math.max(0, (flow - 0.96) * 6));
+      pair.forEach((chip, i) => {
+        const x = (i ? 1 : -1) * (64 - 18 * t) * (1 - merge * merge);
+        chip.setAttribute("transform", `translate(${x} ${merge * 36})`);
+        chip.setAttribute("opacity", String(1 - merge * merge));
+      });
+      matched.setAttribute("opacity", String(reveal));
+      matched.setAttribute("transform", `translate(0 ${100 * (1 - reveal)})`);
+    }
     model.rotation.set(-1.024 + Math.sin(state.angle) * 0.07, 0, -Math.PI / 4 + Math.sin(state.angle) * 0.18);
     model.updateMatrixWorld();
     point.set(1, 0, 0).applyMatrix4(model.matrixWorld).project(camera);
