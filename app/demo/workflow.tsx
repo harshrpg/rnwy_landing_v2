@@ -8,7 +8,6 @@ import {
   FileCheck2,
   Fuel,
   Landmark,
-  MailCheck,
   MessageCircle,
   Paperclip,
   ReceiptText,
@@ -43,18 +42,11 @@ const practiceSteps = [
       "Once your practice signs off, you’ll be able to submit the VAT3 return to Revenue through ROS.",
   },
 ];
-const ownerSteps = [
-  {
-    icon: MailCheck,
-    title: "Accept your invite",
-    description: "Your accountant will invite you to connect your business. You’ll decide what to share.",
-  },
-  bank,
-  {
-    ...receipt,
-    title: "Send receipts on WhatsApp",
-    description: "Take a photo as you go. Your accountant will see the receipt next to the payment.",
-  },
+const ownerDescriptions = [
+  "Accept your accountant’s invite, then approve a read-only connection with your bank. You’ll decide what to share.",
+  "Send a receipt photo on WhatsApp as you go. You won’t need another app.",
+  "Your accountant will review suggested matches and let you know if a receipt is missing.",
+  "Once your accountant signs off, they’ll be able to submit your VAT3 return to Revenue through ROS.",
 ];
 const entries = [
   { icon: Coffee, name: "Elm Street Café", amount: "48.60", date: "12 Dec", ref: "1042" },
@@ -63,13 +55,10 @@ const entries = [
 ];
 
 export function Workflow({ business = false }) {
-  const steps = business ? ownerSteps : practiceSteps;
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState(0);
   const sheet = useRef<HTMLDivElement>(null);
   const selected = entries[picked];
-  const invite = business && step === 0;
-  const stage = step - Number(business);
   const titles = ["Bank transactions", "WhatsApp receipts", "Suggested matches"];
 
   useEffect(() => {
@@ -91,13 +80,13 @@ export function Workflow({ business = false }) {
     <>
       <div className="ribbon">
         <ol className="wrap">
-          {steps.map(({ title, icon: Icon }, i) => (
+          {practiceSteps.map(({ title, icon: Icon }, i) => (
             <li key={title}>
               <a href="#how-it-works" onClick={() => setStep(i)}>
                 <Icon />
                 {title}
               </a>
-              {i < steps.length - 1 && <ArrowRight aria-hidden="true" />}
+              {i < practiceSteps.length - 1 && <ArrowRight aria-hidden="true" />}
             </li>
           ))}
         </ol>
@@ -124,10 +113,10 @@ export function Workflow({ business = false }) {
         </div>
         <div className="walkthrough">
           <div className="steps">
-            {steps.map(({ title, description }, i) => (
+            {practiceSteps.map(({ title, description }, i) => (
               <button key={title} aria-pressed={i === step} onClick={() => setStep(i)}>
                 <span>0{i + 1}</span> {title}
-                {i === step && <small>{description}</small>}
+                {i === step && <small>{business ? ownerDescriptions[i] : description}</small>}
               </button>
             ))}
           </div>
@@ -135,20 +124,15 @@ export function Workflow({ business = false }) {
             <div className="sheet-bar">
               Oak Street Studio <span>Sample file</span>
             </div>
-            {invite ? (
-              <div className="invite record">
-                <MailCheck size={52} /> <h3>Invitation to connect</h3>
-                <p>Your accountant would like to view your VAT records.</p>
-              </div>
-            ) : stage === 3 ? (
+            {step === 3 ? (
               <div className="invite record">
                 <FileCheck2 size={52} />
                 <h3>VAT3 return</h3>
-                <p>Ready for your sign-off before submission to Revenue through ROS.</p>
+                <p>Ready for {business ? 'your accountant’s' : 'your'} sign-off before submission to Revenue through ROS.</p>
               </div>
             ) : (
               <>
-                <h3>{titles[stage]}</h3>
+                <h3>{titles[step]}</h3>
                 {entries.map(({ icon: Icon, name, amount, ref }, i) => (
                   <button
                     key={name}
@@ -158,16 +142,16 @@ export function Workflow({ business = false }) {
                   >
                     <Icon size={20} />
                     {name}
-                    {stage > 0 && (
+                    {step > 0 && (
                       <span className={ref ? "" : "missing"}>
-                        {ref ? (stage === 1 ? "Received" : "Matched") : "Missing"}
+                        {ref ? (step === 1 ? "Received" : "Matched") : "Missing"}
                       </span>
                     )}
                     <b>€{amount}</b>
                   </button>
                 ))}
                 <div className="proof" aria-live="polite">
-                  {stage === 0 ? (
+                  {step === 0 ? (
                     <>
                       <Landmark /> {selected.date} · Card payment · €{selected.amount}
                     </>

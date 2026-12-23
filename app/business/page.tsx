@@ -17,7 +17,7 @@ export default function Business() {
       <Header business />
       <main id="main">
         <Hero business>
-          <Match />
+          <Match business />
         </Hero>
         <Workflow business />
         <Security />

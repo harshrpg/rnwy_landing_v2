@@ -13,7 +13,7 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero>
-          <Match filing />
+          <Match />
         </Hero>
         <Workflow />
         <Savings />

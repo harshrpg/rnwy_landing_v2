@@ -34,12 +34,13 @@ test("the built homepage contains the accountant pitch without JavaScript", asyn
   assert.doesNotMatch(page, /Team note|Suggested owner/);
 });
 
-test("business preview opens with an invite and keeps the owner in control", async () => {
+test("business preview shows the same four steps with accountant-led filing", async () => {
   const page = await readFile("out/business/index.html", "utf8");
   assert.match(page, /Your VAT paperwork/);
-  assert.match(page, /Invitation to connect/);
+  assert.match(page, /Accept your accountant’s invite/);
   assert.match(page, /Business only/);
-  assert.match(page, /Receipt matched/);
-  assert.doesNotMatch(page, /Submit to Revenue/);
+  assert.match(page, /Payment matched/);
+  assert.match(page, /Submit to Revenue[\s\S]*By your accountant/);
+  assert.match(page, /Connect the bank[\s\S]*Send a receipt[\s\S]*Review and match[\s\S]*Submit to Revenue/);
   assert.doesNotMatch(page, /Team note|Suggested owner/);
 });

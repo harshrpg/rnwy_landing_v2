@@ -42,7 +42,7 @@ function PaymentMatch({ amount }: { amount: string }) {
   );
 }
 
-export function Match({ filing = false }: { filing?: boolean }) {
+export function Match({ business = false }: { business?: boolean }) {
   const [index, setIndex] = useState(0);
   const { icon: Icon, name, amount, day, time } = receipts[index];
   const box = useRef<HTMLElement>(null);
@@ -93,9 +93,9 @@ export function Match({ filing = false }: { filing?: boolean }) {
       className="scene"
       ref={box}
       aria-label={
-        filing
-          ? "Product preview. RNWY matches receipts to bank payments before your practice submits the VAT3 return to Revenue."
-          : "Product preview. RNWY pairs receipts sent over WhatsApp with bank payments of the same amount for review."
+        business
+          ? "Product preview. RNWY matches receipts to bank payments before your accountant submits your VAT3 return to Revenue."
+          : "Product preview. RNWY matches receipts to bank payments before your practice submits the VAT3 return to Revenue."
       }
     >
       <div aria-hidden="true">
@@ -128,7 +128,7 @@ export function Match({ filing = false }: { filing?: boolean }) {
               opacity=".8"
             />
           ))}
-          {filing && <PaymentMatch amount={amount} />}
+          <PaymentMatch amount={amount} />
           <Stack />
         </svg>
         <div className="paper" data-input="">
@@ -158,21 +158,11 @@ export function Match({ filing = false }: { filing?: boolean }) {
           <span className="badge" data-check="">
             <Check strokeWidth={2.5} />
           </span>
-          {filing ? (
-            <>
-              <div>
-                <strong>Submit to Revenue</strong>After your sign-off
-              </div>
-              <b>VAT3</b>
-            </>
-          ) : (
-            <>
-              <div>
-                <strong>Receipt matched</strong>Ready for review
-              </div>
-              <b data-amount="">€{amount}</b>
-            </>
-          )}
+          <div>
+            <strong>Submit to Revenue</strong>
+            {business ? "By your accountant" : "After your sign-off"}
+          </div>
+          <b>VAT3</b>
         </div>
       </div>
       <figcaption>
